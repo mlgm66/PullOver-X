@@ -1,0 +1,468 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+    "RootHide",
+    "Rootless"
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+      "zh-Hans"
+    ]
+  },
+  "files": [
+    {
+      "kind": "group",
+      "path": "Activation",
+      "children": [
+        { "path": "POExternalActivationCoordinator.h" },
+        { "path": "POExternalActivationCoordinator.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "POXExternalAPI.h" },
+        { "path": "POXExternalAPI.m", "target-membership": [ "PullOverX/compile-sources" ] }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "Camera",
+      "children": [
+        { "path": "POCameraCompatibility.m", "target-membership": [ "PullOverXCamera/compile-sources" ] }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "Overlay",
+      "children": [
+        { "path": "BaseScrollView.h" },
+        { "path": "BaseScrollView.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "POHandle.h" },
+        { "path": "POHandle.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "POXWindow.h" },
+        { "path": "POXWindow.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "PullOverViewController.h" },
+        { "path": "PullOverViewController.m", "target-membership": [ "PullOverX/compile-sources" ] }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "Preferences",
+      "children": [
+        { "path": "POApplicationWhitelistController.h" },
+        { "path": "POApplicationWhitelistController.m", "target-membership": [ "PullOverXPreferences/compile-sources" ] },
+        { "path": "POSearchPresentation.h" },
+        { "path": "POSearchPresentation.m", "target-membership": [ "PullOverXPreferences/compile-sources" ] },
+        { "path": "POStepperTableCell.m", "target-membership": [ "PullOverXPreferences/compile-sources" ] },
+        { "path": "POTimeStepperTableCell.m", "target-membership": [ "PullOverXPreferences/compile-sources" ] },
+        { "path": "PullOverXPreferencesController.h" },
+        { "path": "PullOverXPreferencesController.m", "target-membership": [ "PullOverXPreferences/compile-sources" ] },
+        { "path": "QSFavoritesPickerController.h" },
+        { "path": "QSFavoritesPickerController.m", "target-membership": [ "PullOverXPreferences/compile-sources" ] }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "PrivateInterfaces",
+      "children": [
+        { "path": "FBSOrientationObserver.h" },
+        { "path": "FBSOrientationUpdate.h" },
+        { "path": "SpringBoardInterfaces.h" }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "QuickSwitch",
+      "children": [
+        { "path": "POQuickSwitchDragCoordinator.h" },
+        { "path": "POQuickSwitchDragCoordinator.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "POQuickSwitchMenuBackgroundView.h" },
+        { "path": "POQuickSwitchMenuBackgroundView.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "POQuickSwitchMetrics.h" },
+        { "path": "QuickSwitchHorizontalBarView.h" },
+        { "path": "QuickSwitchHorizontalBarView.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "QuickSwitchTableView.h" },
+        { "path": "QuickSwitchTableView.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "QuickSwitchTableViewCell.h" },
+        { "path": "QuickSwitchTableViewCell.m", "target-membership": [ "PullOverX/compile-sources" ] }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "SceneHosting",
+      "children": [
+        { "path": "ContextHostManager.h" },
+        { "path": "ContextHostManager.mm", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "ContextInterfaces.h" },
+        { "path": "POHostSessionController.h" },
+        { "path": "POHostSessionController.mm", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "POSplitSessionController.h" },
+        { "path": "POSplitSessionController.m", "target-membership": [ "PullOverX/compile-sources" ] }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "Shared",
+      "children": [
+        { "path": "POApplicationHelper.h" },
+        {
+          "path": "POApplicationHelper.m",
+          "target-membership": [
+            "PullOverX/compile-sources",
+            "PullOverXPreferences/compile-sources"
+          ]
+        },
+        { "path": "POCameraGrantState.h" },
+        { "path": "POLocalization.h" },
+        {
+          "path": "POLocalization.m",
+          "target-membership": [
+            "PullOverX/compile-sources",
+            "PullOverXPreferences/compile-sources"
+          ]
+        },
+        { "path": "POWindowGeometry.h" },
+        { "path": "POPPath.h" }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "SpringBoard",
+      "children": [
+        { "path": "POHammerItCompatibility.m", "target-membership": [ "PullOverX/compile-sources" ] },
+        { "path": "PODirectionResolver.h" },
+        { "path": "PullOverX.mm", "target-membership": [ "PullOverX/compile-sources" ] }
+      ]
+    },
+    {
+      "kind": "group",
+      "path": "layout",
+      "children": [
+        {
+          "kind": "group",
+          "path": "DEBIAN",
+          "children": [
+            { "path": "postinst" }
+          ]
+        },
+        {
+          "kind": "group",
+          "path": "Library",
+          "children": [
+            {
+              "kind": "group",
+              "path": "MobileSubstrate",
+              "children": [
+                {
+                  "kind": "group",
+                  "path": "DynamicLibraries",
+                  "children": [
+                    { "path": "PullOverX.plist" },
+                    { "path": "PullOverXCamera.plist" }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "path": "PreferenceBundles",
+              "children": [
+                {
+                  "kind": "group",
+                  "path": "PullOverXPreferences.bundle",
+                  "children": [
+                    { "path": "Info.plist" },
+                    { "path": "PullOverXPreferences.plist", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "PullOverXPreferencesIcon.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "PullOverXPreferencesIcon@2x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "PullOverXPreferencesIcon@3x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "akusio_RR.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "akusio_RR@2x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "akusio_RR@3x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "mlgm.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "mlgm@2x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "mlgm@3x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "paypal.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "paypal@2x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "paypal@3x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "twitter.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "twitter@2x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    { "path": "twitter@3x.png", "target-membership": [ "PullOverXPreferences/resources" ] },
+                    {
+                      "kind": "variant-group",
+                      "name": "PullOverXPreferences.strings",
+                      "target-membership": [
+                        "PullOverXPreferences/resources"
+                      ],
+                      "children": [
+                        { "path": "<PROJECT>/layout/Library/PreferenceBundles/PullOverXPreferences.bundle/en.lproj/PullOverXPreferences.strings" },
+                        { "path": "<PROJECT>/layout/Library/PreferenceBundles/PullOverXPreferences.bundle/zh-Hans.lproj/PullOverXPreferences.strings" }
+                      ]
+                    },
+                    {
+                      "kind": "variant-group",
+                      "name": "Tweak.strings",
+                      "target-membership": [
+                        "PullOverXPreferences/resources"
+                      ],
+                      "children": [
+                        { "path": "<PROJECT>/layout/Library/PreferenceBundles/PullOverXPreferences.bundle/en.lproj/Tweak.strings" },
+                        { "path": "<PROJECT>/layout/Library/PreferenceBundles/PullOverXPreferences.bundle/zh-Hans.lproj/Tweak.strings" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "path": "PreferenceLoader",
+              "children": [
+                {
+                  "kind": "group",
+                  "path": "Preferences",
+                  "children": [
+                    { "path": "PullOverXPreferences.plist" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    { "path": "control" },
+    { "path": "Makefile" },
+    { "path": "rootless.sh" },
+    { "path": "roothide.sh" },
+    { "path": "README.md" },
+    { "path": "LICENSE" },
+    {
+      "kind": "group",
+      "name": "Frameworks",
+      "children": [
+        {
+          "path": "<SDK>/System/Library/Frameworks/Foundation.framework",
+          "target-membership": [
+            "PullOverX/frameworks",
+            "PullOverXPreferences/frameworks",
+            "PullOverXCamera/frameworks"
+          ]
+        },
+        {
+          "path": "<SDK>/System/Library/Frameworks/CoreFoundation.framework",
+          "target-membership": [
+            "PullOverX/frameworks",
+            "PullOverXPreferences/frameworks",
+            "PullOverXCamera/frameworks"
+          ]
+        },
+        {
+          "path": "<SDK>/System/Library/Frameworks/UIKit.framework",
+          "target-membership": [
+            "PullOverX/frameworks",
+            "PullOverXPreferences/frameworks"
+          ]
+        },
+        {
+          "path": "<SDK>/System/Library/Frameworks/CoreGraphics.framework",
+          "target-membership": [
+            "PullOverX/frameworks",
+            "PullOverXPreferences/frameworks"
+          ]
+        },
+        {
+          "path": "<SDK>/System/Library/Frameworks/QuartzCore.framework",
+          "target-membership": [
+            "PullOverX/frameworks",
+            "PullOverXPreferences/frameworks"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/PullOverX.dylib", "id": "737F436430C23D0000470BDA", "type": "compiled.mach-o.dylib", "index": false },
+        { "path": "<PRODUCTS>/PullOverXCamera.dylib", "id": "508913A740AAFF39D3A0AABB", "type": "compiled.mach-o.dylib", "index": false },
+        { "path": "<PRODUCTS>/PullOverXPreferences.bundle", "id": "C71516D8225C676A0021ADB8", "type": "wrapper.cfbundle", "index": false }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "name": "PullOverX",
+      "id": "737F436330C23D0000470BDA",
+      "product": "Products/PullOverX.dylib",
+      "product-type": "library.dynamic",
+      "build-phases": [
+        "compile-sources",
+        "frameworks"
+      ],
+      "build-settings": {
+        "OTHER_LDFLAGS": [
+          "$(inherited)",
+          "-lsubstrate",
+          "-l$(TWEAK_PATH_LIBRARY)",
+          "-undefined",
+          "dynamic_lookup"
+        ]
+      },
+      "dependencies": [
+        "PullOverXCamera",
+        "PullOverXPreferences"
+      ]
+    },
+    {
+      "name": "PullOverXCamera",
+      "id": "D1AEF6867E30A2EC8D1DBD73",
+      "product": "Products/PullOverXCamera.dylib",
+      "product-type": "library.dynamic",
+      "build-phases": [
+        "compile-sources",
+        "frameworks"
+      ],
+      "build-settings": {
+        "OTHER_LDFLAGS": [
+          "$(inherited)",
+          "-lsubstrate"
+        ]
+      }
+    },
+    {
+      "name": "PullOverXPreferences",
+      "id": "C71516D7225C676A0021ADB8",
+      "product": "Products/PullOverXPreferences.bundle",
+      "product-type": "bundle",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources"
+      ],
+      "build-settings": {
+        "CURRENT_PROJECT_VERSION": "$(MARKETING_VERSION)",
+        "FRAMEWORK_SEARCH_PATHS": [
+          "$(inherited)",
+          "$(THEOS_ROOT)/lib/iphone/$(TWEAK_PACKAGE_SCHEME)"
+        ],
+        "INFOPLIST_FILE": "layout/Library/PreferenceBundles/PullOverXPreferences.bundle/Info.plist",
+        "INSTALL_PATH": "/Library/PreferenceBundles",
+        "MARKETING_VERSION": "2.0",
+        "OTHER_LDFLAGS": [
+          "$(inherited)",
+          "-l$(TWEAK_PATH_LIBRARY)",
+          "-framework",
+          "AltList",
+          "-undefined",
+          "dynamic_lookup"
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.mlgm.pulloverx.preferences",
+        "TARGETED_DEVICE_FAMILY": "1,2"
+      }
+    }
+  ],
+  "build-settings": {
+    "ARCHS": [
+      "arm64",
+      "arm64e"
+    ],
+    "CLANG_CXX_LANGUAGE_STANDARD": "gnu++17",
+    "CLANG_ENABLE_MODULES": "YES",
+    "CLANG_ENABLE_OBJC_ARC": "YES",
+    "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+    "CODE_SIGNING_ALLOWED": "NO",
+    "CODE_SIGNING_REQUIRED": "NO",
+    "CODE_SIGN_IDENTITY": "",
+    "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+    "ENABLE_BITCODE": "NO",
+    "ENABLE_USER_SCRIPT_SANDBOXING": "YES",
+    "EXECUTABLE_PREFIX": "",
+    "FRAMEWORK_SEARCH_PATHS": [
+      "$(inherited)",
+      "$(THEOS_ROOT)/vendor/lib/iphone/$(TWEAK_PACKAGE_SCHEME)"
+    ],
+    "GCC_C_LANGUAGE_STANDARD": "gnu17",
+    "GCC_GENERATE_DEBUGGING_SYMBOLS": "YES",
+    "GCC_OPTIMIZATION_LEVEL[config=Debug]": "0",
+    "GCC_OPTIMIZATION_LEVEL[config=Release]": "s",
+    "GCC_OPTIMIZATION_LEVEL[config=RootHide]": "s",
+    "GCC_OPTIMIZATION_LEVEL[config=Rootless]": "s",
+    "GCC_PREPROCESSOR_DEFINITIONS[config=Debug]": [
+      "$(inherited)",
+      "DEBUG=1",
+      "THEOS_PACKAGE_SCHEME_ROOTLESS=1"
+    ],
+    "GCC_PREPROCESSOR_DEFINITIONS[config=Release]": [
+      "$(inherited)",
+      "THEOS_PACKAGE_SCHEME_ROOTLESS=1"
+    ],
+    "GCC_PREPROCESSOR_DEFINITIONS[config=RootHide]": [
+      "$(inherited)",
+      "THEOS_PACKAGE_SCHEME_ROOTHIDE=1"
+    ],
+    "GCC_PREPROCESSOR_DEFINITIONS[config=Rootless]": [
+      "$(inherited)",
+      "THEOS_PACKAGE_SCHEME_ROOTLESS=1"
+    ],
+    "GCC_SYMBOLS_PRIVATE_EXTERN": "YES",
+    "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+    "GCC_WARN_UNUSED_FUNCTION": "YES",
+    "GCC_WARN_UNUSED_VARIABLE": "YES",
+    "HEADER_SEARCH_PATHS": [
+      "$(inherited)",
+      "\"$(THEOS_ROOT)/vendor/include\""
+    ],
+    "INSTALL_PATH": "/Library/MobileSubstrate/DynamicLibraries",
+    "IPHONEOS_DEPLOYMENT_TARGET": "15.0",
+    "LD_DYLIB_INSTALL_NAME[config=Debug]": "@rpath/$(EXECUTABLE_NAME)",
+    "LD_DYLIB_INSTALL_NAME[config=Release]": "@rpath/$(EXECUTABLE_NAME)",
+    "LD_DYLIB_INSTALL_NAME[config=RootHide]": "@loader_path/.jbroot/Library/MobileSubstrate/DynamicLibraries/$(EXECUTABLE_NAME)",
+    "LD_DYLIB_INSTALL_NAME[config=Rootless]": "@rpath/$(EXECUTABLE_NAME)",
+    "LD_RUNPATH_SEARCH_PATHS[config=Debug]": [
+      "$(inherited)",
+      "/var/jb/Library/Frameworks",
+      "/var/jb/usr/lib",
+      "@loader_path/.jbroot/Library/Frameworks",
+      "@loader_path/.jbroot/usr/lib"
+    ],
+    "LD_RUNPATH_SEARCH_PATHS[config=Release]": [
+      "$(inherited)",
+      "/var/jb/Library/Frameworks",
+      "/var/jb/usr/lib",
+      "@loader_path/.jbroot/Library/Frameworks",
+      "@loader_path/.jbroot/usr/lib"
+    ],
+    "LD_RUNPATH_SEARCH_PATHS[config=RootHide]": "$(inherited)",
+    "LD_RUNPATH_SEARCH_PATHS[config=Rootless]": [
+      "$(inherited)",
+      "/var/jb/Library/Frameworks",
+      "/var/jb/usr/lib",
+      "@loader_path/.jbroot/Library/Frameworks",
+      "@loader_path/.jbroot/usr/lib"
+    ],
+    "LIBRARY_SEARCH_PATHS": [
+      "$(inherited)",
+      "\"$(THEOS_ROOT)/vendor/lib/iphone/$(TWEAK_PACKAGE_SCHEME)\""
+    ],
+    "ONLY_ACTIVE_ARCH": "NO",
+    "OTHER_LDFLAGS": [
+      "$(inherited)",
+      "-Wl,-dead_strip_dylibs"
+    ],
+    "PRODUCT_NAME": "$(TARGET_NAME)",
+    "SDKROOT": "iphoneos",
+    "SKIP_INSTALL": "YES",
+    "SUPPORTED_PLATFORMS": "iphoneos",
+    "THEOS_ROOT": "/opt/theos",
+    "TWEAK_PACKAGE_SCHEME[config=Debug]": "rootless",
+    "TWEAK_PACKAGE_SCHEME[config=Release]": "rootless",
+    "TWEAK_PACKAGE_SCHEME[config=RootHide]": "roothide",
+    "TWEAK_PACKAGE_SCHEME[config=Rootless]": "rootless",
+    "TWEAK_PATH_LIBRARY[config=Debug]": "root",
+    "TWEAK_PATH_LIBRARY[config=Release]": "root",
+    "TWEAK_PATH_LIBRARY[config=RootHide]": "roothide",
+    "TWEAK_PATH_LIBRARY[config=Rootless]": "root"
+  },
+  "last-upgrade": "27.2"
+}

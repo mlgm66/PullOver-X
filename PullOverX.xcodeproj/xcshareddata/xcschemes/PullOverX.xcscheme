@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "C7151686225BC4000021ADB8"
+               BlueprintIdentifier = "737F436330C23D0000470BDA"
                BuildableName = "PullOverX.dylib"
                BlueprintName = "PullOverX"
                ReferencedContainer = "container:PullOverX.xcodeproj">
@@ -45,7 +45,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C7151686225BC4000021ADB8"
+            BlueprintIdentifier = "737F436330C23D0000470BDA"
             BuildableName = "PullOverX.dylib"
             BlueprintName = "PullOverX"
             ReferencedContainer = "container:PullOverX.xcodeproj">
@@ -63,7 +63,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C7151686225BC4000021ADB8"
+            BlueprintIdentifier = "737F436330C23D0000470BDA"
             BuildableName = "PullOverX.dylib"
             BlueprintName = "PullOverX"
             ReferencedContainer = "container:PullOverX.xcodeproj">

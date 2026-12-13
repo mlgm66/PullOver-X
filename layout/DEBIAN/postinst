@@ -1,0 +1,4 @@
+#!/bin/sh
+
+killall -TERM cameracaptured >/dev/null 2>&1 || true
+killall -TERM mediaserverd >/dev/null 2>&1 || true
