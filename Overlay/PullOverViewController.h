@@ -23,7 +23,7 @@
 -(void)prepareForNativeApplicationTakeover:(NSString *)bundleId;
 -(void)routeExternalApplicationInsidePullOver:(NSString *)bundleId;
 @property (nonatomic, readonly) BOOL canOpenForExternalURL;
--(BOOL)beginExternalHostedApplication:(NSString *)bundleId;
+-(BOOL)beginExternalHostedApplication:(NSString *)bundleId deferOpen:(BOOL)deferOpen;
 -(BOOL)isExternallyHostedApplicationVisible:(NSString *)bundleId;
 -(void)applyCurrentSettings;
 -(void)prepareForOrientationChange;

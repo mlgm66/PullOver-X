@@ -179,14 +179,6 @@ static UIInterfaceOrientation POReadSceneInterfaceOrientation(id scene) {
     return orientation;
 }
 
-static BOOL POHomeScreenIsActive(void) {
-    Class workspaceClass = NSClassFromString(@"SBMainWorkspace");
-    id workspace = POReadObject(workspaceClass, NSSelectorFromString(@"sharedInstance"));
-    SEL activeSelector = NSSelectorFromString(@"isSpringBoardActive");
-    return workspace && [workspace respondsToSelector:activeSelector] &&
-        ((BOOL (*)(id, SEL))objc_msgSend)(workspace, activeSelector);
-}
-
 static BOOL POSceneIdentifierMatchesBundleIdentifier(NSString *sceneIdentifier,
                                                       NSString *bundleIdentifier) {
     if (sceneIdentifier.length == 0 || bundleIdentifier.length == 0) {
@@ -227,7 +219,7 @@ static id POResolveCurrentOrientationSourceScene(void) {
     NSString *bundleIdentifier = POApplicationIdentifier(application);
     POSplitSessionController *splitSession = [POSplitSessionController sharedInstance];
     if (splitSession.isActive) {
-        if (POHomeScreenIsActive()) {
+        if ([POApplicationHelper isHomeScreenActive]) {
             id homeScene = POHomeDisplayScene();
             if (homeScene && POIsConcreteInterfaceOrientation(POReadSceneInterfaceOrientation(homeScene))) {
                 [splitSession updateBaseBundleIdentifier:@"com.apple.springboard" scene:homeScene];

@@ -348,7 +348,7 @@
         ],
         "INFOPLIST_FILE": "layout/Library/PreferenceBundles/PullOverXPreferences.bundle/Info.plist",
         "INSTALL_PATH": "/Library/PreferenceBundles",
-        "MARKETING_VERSION": "2.0",
+        "MARKETING_VERSION": "2.0.1",
         "OTHER_LDFLAGS": [
           "$(inherited)",
           "-l$(TWEAK_PATH_LIBRARY)",

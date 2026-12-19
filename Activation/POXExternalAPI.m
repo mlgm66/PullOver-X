@@ -95,7 +95,7 @@
                 return;
             }
             POXWindow *window = (POXWindow *)[POXWindow sharedWindow];
-            if (![window.controller beginExternalHostedApplication:api.pendingBundleID]) {
+            if (![window.controller beginExternalHostedApplication:api.pendingBundleID deferOpen:YES]) {
                 [api finish:POXOpenOutcomeUnavailable];
                 return;
             }
@@ -244,7 +244,7 @@
     if (![POApplicationHelper isEnabled] || window.hidden ||
         window.rootViewController.view.alpha < 0.1 ||
         !window.controller ||
-        ![window.controller beginExternalHostedApplication:bundleID]) {
+        ![window.controller beginExternalHostedApplication:bundleID deferOpen:YES]) {
         completion(POXOpenOutcomeUnavailable);
         return;
     }

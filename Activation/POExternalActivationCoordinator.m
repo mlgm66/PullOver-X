@@ -9,6 +9,8 @@
 
 typedef void (^POExternalOpenCompletion)(NSError *error);
 
+static const NSTimeInterval POExternalRouteTimeout = 3;
+
 static id POExternalReadObject(id object, SEL selector) {
     if (!object || !selector || ![object respondsToSelector:selector]) {
         return nil;
@@ -209,6 +211,23 @@ static NSString *POExternalUserSource(NSString *direct, NSString *payload, BOOL 
     return POExternalIsUserApplicationBundleIdentifier(payload) ? payload : nil;
 }
 
+static NSString *POExternalForegroundSource(BOOL notificationBanner) {
+    NSString *front = [POApplicationHelper frontMostBundleId];
+    if (front.length && ![front isEqualToString:@"com.apple.springboard"]) {
+        return POExternalIsUserApplicationBundleIdentifier(front) ? front : nil;
+    }
+    if (!notificationBanner || ![POApplicationHelper isHomeScreenActive]) {
+        return nil;
+    }
+    return @"com.apple.springboard";
+}
+
+static BOOL POExternalDeviceUnlocked(void) {
+    id lock = POExternalReadObject(NSClassFromString(@"SBLockScreenManager"), NSSelectorFromString(@"sharedInstance"));
+    SEL locked = NSSelectorFromString(@"isUILocked");
+    return [lock respondsToSelector:locked] && !((BOOL (*)(id, SEL))objc_msgSend)(lock, locked);
+}
+
 static PullOverViewController *POExternalVisibleController(void) {
     POXWindow *window = (POXWindow *)[POXWindow sharedWindow];
     UIView *view = window.controller.viewIfLoaded;
@@ -223,7 +242,8 @@ static PullOverViewController *POExternalVisibleController(void) {
 static id POExternalSuspendedOptions(id options, BOOL canReplaceDictionary) {
     NSDictionary *dictionary = POExternalOptionsDictionary(options);
     NSString *key = POExternalActivateSuspendedOptionKey();
-    if (!dictionary || !key || [dictionary[key] boolValue]) {
+    id suspended = key ? dictionary[key] : nil;
+    if (!dictionary || !key || (suspended && (![suspended respondsToSelector:@selector(boolValue)] || [suspended boolValue]))) {
         return nil;
     }
     NSMutableDictionary *prepared = [dictionary mutableCopy];
@@ -305,49 +325,54 @@ static BOOL POExternalTransitionContainsBundleIdentifier(id transitionRequest,
 
 - (NSString *)eligibleSourceForTarget:(NSString *)target
                               options:(id)options
+                                  url:(NSURL *)url
                          directSource:(NSString *)directSource
                   notificationBanner:(BOOL)notificationBanner
                            controller:(PullOverViewController *)controller {
     if (!controller || !POExternalIsUserApplicationBundleIdentifier(target)) {
         return nil;
     }
-    NSString *source;
-    if (notificationBanner) {
-        source = [POApplicationHelper frontMostBundleId];
-        if (controller.isPanelActive || [source isEqualToString:@"com.apple.springboard"] ||
-            !POExternalIsUserApplicationBundleIdentifier(source)) {
-            return nil;
-        }
-    } else {
-        NSURL *url = POExternalURLFromOptions(options);
-        if (!url.scheme.length) {
-            return nil;
-        }
-        BOOL openingFile = url.isFileURL || [POExternalOptionsDictionary(options)[@"__DocumentOpen4LS"] boolValue];
-        source = POExternalUserSource(directSource, POExternalPayloadSourceBundleIdentifierFromOptions(options), openingFile);
-    }
-    if (!source || [source isEqualToString:target]) {
+    BOOL insidePanel = controller.isPanelActive;
+    if (!insidePanel && (!controller.canOpenForExternalURL || self.pendingNativeTargetBundleId ||
+        ![POApplicationHelper isExternalURLRoutingTargetBundleId:target])) {
         return nil;
     }
 
-    ContextHostManager *manager = [ContextHostManager sharedInstance];
-    if (controller.isPanelActive) {
-        if (controller.isPanelTransitioning || !manager.isForegroundLeaseActive ||
+    NSString *source = nil;
+    BOOL useForeground = notificationBanner;
+    if (!notificationBanner) {
+        NSString *payload = POExternalPayloadSourceBundleIdentifierFromOptions(options);
+        id documentFlag = POExternalOptionsDictionary(options)[@"__DocumentOpen4LS"];
+        if (documentFlag && ![documentFlag respondsToSelector:@selector(boolValue)]) return nil;
+        BOOL documentOpen = [documentFlag boolValue];
+        BOOL openingFile = url.isFileURL || documentOpen;
+        if (openingFile && ([directSource isEqualToString:@"com.apple.sharingd"] ||
+                            [payload isEqualToString:@"com.apple.sharingd"])) {
+            if (!url.isFileURL || !documentOpen || ![directSource isEqualToString:payload]) return nil;
+            useForeground = YES;
+        } else {
+            source = POExternalUserSource(directSource, payload, openingFile);
+        }
+    }
+
+    if (insidePanel) {
+        if (useForeground || controller.isPanelTransitioning || ![ContextHostManager sharedInstance].isForegroundLeaseActive ||
             ![[ContextHostManager activeHostedBundleId] isEqualToString:source]) {
             return nil;
         }
-    } else if (!controller.canOpenForExternalURL || self.pendingNativeTargetBundleId ||
-               ![POApplicationHelper isExternalURLRoutingTargetBundleId:target] ||
-               ![[POApplicationHelper frontMostBundleId] isEqualToString:source]) {
-        return nil;
+    } else {
+        NSString *front = POExternalForegroundSource(notificationBanner);
+        if (!useForeground && ![front isEqualToString:source]) return nil;
+        source = front;
     }
+    if (!source || [source isEqualToString:target]) return nil;
     return source;
 }
 
 - (NSUInteger)beginNativeRouteToTarget:(NSString *)target {
     NSUInteger generation = ++self.nativeRouteGeneration;
     self.pendingNativeTargetBundleId = target;
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(POExternalRouteTimeout * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         if (generation == self.nativeRouteGeneration) {
             self.pendingNativeTargetBundleId = nil;
         }
@@ -362,11 +387,16 @@ static BOOL POExternalTransitionContainsBundleIdentifier(id transitionRequest,
   canReplaceDictionary:(BOOL)canReplaceDictionary
                 result:(POExternalOpenCompletion)result
           routedResult:(id __autoreleasing *)routedResult {
+    NSURL *url = bannerRequest ? nil : POExternalURLFromOptions(options);
+    if (!bannerRequest && (!url.scheme.length ||
+        [POExternalOptionsDictionary(options)[@"__LaunchOrigin"] isEqual:@"BulletinDestinationBanner"])) {
+        return options;
+    }
     PullOverViewController *controller = POExternalVisibleController();
-    NSString *source = [self eligibleSourceForTarget:target options:options
+    NSString *source = [self eligibleSourceForTarget:target options:options url:url
                                         directSource:directSource notificationBanner:(bannerRequest != nil)
                                           controller:controller];
-    if (!source) {
+    if (!source || !POExternalDeviceUnlocked()) {
         return options;
     }
     id prepared = POExternalSuspendedOptions(options, canReplaceDictionary);
@@ -379,29 +409,33 @@ static BOOL POExternalTransitionContainsBundleIdentifier(id transitionRequest,
     NSUInteger lease = manager.activeLeaseGeneration;
     NSUInteger generation = insidePanel ? ++self.routeRequestGeneration : [self beginNativeRouteToTarget:target];
 
+    NSTimeInterval deadline = NSProcessInfo.processInfo.systemUptime + POExternalRouteTimeout;
     POExternalOpenCompletion completion = ^(NSError *error) {
         if (result) {
             result(error);
         }
         dispatch_async(dispatch_get_main_queue(), ^{
+            if (insidePanel) {
+                if (generation != self.routeRequestGeneration) return;
+                self.routeRequestGeneration++;
+            } else {
+                if (generation != self.nativeRouteGeneration || !self.pendingNativeTargetBundleId) return;
+                self.pendingNativeTargetBundleId = nil;
+            }
+            if (error || NSProcessInfo.processInfo.systemUptime >= deadline || !POExternalDeviceUnlocked()) return;
             PullOverViewController *current = POExternalVisibleController();
             if (insidePanel) {
-                if (!error && current.isPanelActive && !current.isPanelTransitioning &&
-                    self.routeRequestGeneration == generation && manager.isForegroundLeaseActive &&
+                if (current.isPanelActive && !current.isPanelTransitioning && manager.isForegroundLeaseActive &&
                     manager.activeLeaseGeneration == lease &&
                     [[ContextHostManager activeHostedBundleId] isEqualToString:source]) {
                     [current routeExternalApplicationInsidePullOver:target];
                 }
                 return;
             }
-            if (generation != self.nativeRouteGeneration || !self.pendingNativeTargetBundleId) {
-                return;
-            }
-            self.pendingNativeTargetBundleId = nil;
-            if (!error && current.canOpenForExternalURL &&
+            if (current.canOpenForExternalURL &&
                 [POApplicationHelper isExternalURLRoutingTargetBundleId:target] &&
-                [[POApplicationHelper frontMostBundleId] isEqualToString:source]) {
-                if ([current beginExternalHostedApplication:target] && bannerRequest) {
+                [POExternalForegroundSource(bannerRequest != nil) isEqualToString:source]) {
+                if ([current beginExternalHostedApplication:target deferOpen:NO] && bannerRequest) {
                     POExternalDismissTappedBanner(bannerRequest);
                 }
             }

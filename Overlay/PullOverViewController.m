@@ -2495,7 +2495,7 @@ typedef NS_ENUM(NSUInteger, POHandlePanIntent) {
         !presentedQuickSwitchMenu && !scaledProgrammaticCloseAnimating;
 }
 
--(void)pinAppWithBundleId:(NSString *)bundleId{
+-(void)pinAppWithBundleId:(NSString *)bundleId deferOpen:(BOOL)deferOpen{
     if (bundleId.length == 0 ||
         ![POApplicationHelper isUserFacingApplicationBundleId:bundleId]) {
         return;
@@ -2526,6 +2526,10 @@ typedef NS_ENUM(NSUInteger, POHandlePanIntent) {
         return;
     }
 
+    if (!deferOpen) {
+        [self open];
+        return;
+    }
     [hostSession prepareBundleId:bundleId];
     NSUInteger openGeneration = ++deferredOpenGeneration;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)),
@@ -2538,7 +2542,7 @@ typedef NS_ENUM(NSUInteger, POHandlePanIntent) {
     });
 }
 
--(BOOL)beginExternalHostedApplication:(NSString *)bundleId{
+-(BOOL)beginExternalHostedApplication:(NSString *)bundleId deferOpen:(BOOL)deferOpen{
     if (!NSThread.isMainThread || bundleId.length == 0 ||
         ![POApplicationHelper isUserFacingApplicationBundleId:bundleId] ||
         [self isPanelTransitioning] || presentedQuickSwitchMenu ||
@@ -2546,7 +2550,7 @@ typedef NS_ENUM(NSUInteger, POHandlePanIntent) {
         [[POApplicationHelper frontMostBundleId] isEqualToString:bundleId]) {
         return NO;
     }
-    [self pinAppWithBundleId:bundleId];
+    [self pinAppWithBundleId:bundleId deferOpen:deferOpen];
     return [pinnedBundleId isEqualToString:bundleId];
 }
 
@@ -2833,7 +2837,7 @@ typedef NS_ENUM(NSUInteger, POHandlePanIntent) {
     [self cancelQuickSwitchPrewarm];
     quickSwitchOpeningApp = YES;
     [self cancelAutoNubTimer];
-    [self pinAppWithBundleId:bundleId];
+    [self pinAppWithBundleId:bundleId deferOpen:YES];
 }
 
 -(void)applyQuickSwitchContentYieldIfNeededAnimated:(BOOL)animated{

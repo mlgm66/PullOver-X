@@ -1,6 +1,6 @@
 Package: com.mlgm.pulloverx
 Name: PullOver X
-Version: 2.0
+Version: 2.0.1
 Description: 悬浮多任务窗口工具，基于 Pullover Pro 进行修改
 Section: Tweaks
 Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader (>= 2.2.3), com.opa334.altlist
